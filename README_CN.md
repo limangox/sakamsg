@@ -33,13 +33,13 @@
 
 ## 快速开始
 
-从 [Releases](https://github.com/limangox/sakamsg/releases) 下载 Windows x64 压缩包，解压后在 `sakamsg.exe` 所在目录打开 PowerShell。打包版无需安装 Python。若程序文件名不同，请将下方命令中的文件名替换为实际名称。
+从 [Releases](https://github.com/limangox/sakamsg/releases) 下载 Windows x64 压缩包，解压后在 `sakamsg.exe` 所在目录打开 Windows 终端（Windows Terminal），也可使用命令提示符（CMD）。打包版无需安装 Python。若程序文件名不同，请将下方命令中的文件名替换为实际名称。
 
 **已有本地消息？** 直接运行 `.\sakamsg.exe -reader`，打开 [本地消息阅读器](http://127.0.0.1:4646/)，无需令牌。列表为空时，在设置中选择原来的 `MSG` 根目录。
 
 **第一次下载？** 把 `YOUR_REFRESH_TOKEN` 换成你自己在对应 App 的 refresh token。下面三条命令依次查询订阅、保存田村真佑的消息、启动阅读器：
 
-```powershell
+```text
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -q
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑
 .\sakamsg.exe -reader
@@ -63,7 +63,7 @@
 
 ## 消息、信件与图片
 
-| 用途 | PowerShell 命令 |
+| 用途 | 终端命令 |
 | --- | --- |
 | 全部订阅成员 | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN"` |
 | 其他 App 的指定成员 | `.\sakamsg.exe -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` |
@@ -82,7 +82,7 @@
 
 `-t YYMMDD` 从指定日期的 UTC 零点开始，仅影响时间线消息。历史消息、已发送信件和博客不受影响，也不会删除本地已有文件。
 
-```powershell
+```text
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -m 井上和 -t 260325
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -t 260325 -m 井上和 -t 260401
 ```
@@ -91,7 +91,7 @@
 
 ## 本地消息阅读器
 
-```powershell
+```text
 .\sakamsg.exe -reader
 .\sakamsg.exe -reader -update-index
 ```
@@ -102,7 +102,7 @@
 
 ## 坂道博客
 
-```powershell
+```text
 .\sakamsg.exe -blog -m 遠藤さくら
 .\sakamsg.exe -blog -hn -m ポカ
 .\sakamsg.exe -blog -s -m 森田ひかる

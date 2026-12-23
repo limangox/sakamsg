@@ -34,13 +34,13 @@
 
 ## Quick start
 
-Download the Windows x64 build from [Releases](https://github.com/limangox/sakamsg/releases), extract the archive, and open PowerShell in the folder containing `sakamsg.exe`. The packaged build does not require Python. If your executable has a different name, substitute it in the examples.
+Download the Windows x64 build from [Releases](https://github.com/limangox/sakamsg/releases), extract the archive, and open Windows Terminal (or Command Prompt) in the folder containing `sakamsg.exe`. The packaged build does not require Python. If your executable has a different name, substitute it in the examples.
 
 **Already have a local archive?** Run `.\sakamsg.exe -reader` and open [the local reader](http://127.0.0.1:4646/). No token is needed. If the list is empty, select your existing `MSG` folder in Settings.
 
 **First download?** Replace `YOUR_REFRESH_TOKEN` with your own refresh token for the selected app. These commands list subscriptions, save one member’s messages, then start the reader:
 
-```powershell
+```text
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -q
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑
 .\sakamsg.exe -reader
@@ -64,7 +64,7 @@ Use one app flag per command. With no flag, sakamsg uses Nogizaka46. Use the Jap
 
 ## Messages, letters, and images
 
-| Task | PowerShell command |
+| Task | Terminal command |
 | --- | --- |
 | All subscribed members | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN"` |
 | Members in another app | `.\sakamsg.exe -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` |
@@ -83,7 +83,7 @@ Omit `-m` to process all applicable subscriptions. Repeat it to select multiple 
 
 `-t YYMMDD` starts at 00:00 UTC on the specified date. It does not filter historical messages, sent letters, or blogs. It does not remove existing files.
 
-```powershell
+```text
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -m 井上和 -t 260325
 .\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -t 260325 -m 井上和 -t 260401
 ```
@@ -92,7 +92,7 @@ The first example starts both timelines on March 25, 2026. The second starts 井
 
 ## Local message reader
 
-```powershell
+```text
 .\sakamsg.exe -reader
 .\sakamsg.exe -reader -update-index
 ```
@@ -103,7 +103,7 @@ Use the second command after downloading more messages or copying older files in
 
 ## Blogs
 
-```powershell
+```text
 .\sakamsg.exe -blog -m 遠藤さくら
 .\sakamsg.exe -blog -hn -m ポカ
 .\sakamsg.exe -blog -s -m 森田ひかる
