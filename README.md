@@ -27,7 +27,7 @@
 <p align="center">
   <a href="https://github.com/limangox/sakamsg/releases">Download</a> ·
   <strong>English</strong> ·
-  <a href="Readme_CN.md">简体中文</a> ·
+  <a href="README_CN.md">简体中文</a> ·
   <a href="#preview">Reader preview</a> ·
   <a href="https://github.com/limangox/sakamsg/issues">Issues</a>
 </p>
