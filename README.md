@@ -1,172 +1,202 @@
+<h1 align="center">SAKAMSG · v2.0.0</h1>
 
-<h1 align="center">sakamsg</h1>
-
-<p align="center"><i>A CLI tool for 坂道 |  齋藤飛鳥 | 山下美月 | 白石麻衣 メッセージ and 坂道 ブログ</i></p>
+<p align="center">
+  <a href="https://github.com/limangox/sakamsg/releases"><img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-8246af"></a>
+  <img alt="Code Remake" src="https://img.shields.io/badge/edition-Code%20Remake-db719d">
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-268ccc">
+  <img alt="License: EULA" src="https://img.shields.io/badge/license-EULA-yellow">
+</p>
 
 <div align="center">
-    <a href="#">
-    <img src="https://img.shields.io/badge/license-EULA-yellow" alt="License">
-  </a>
-  </div>
-
+<pre>
+███████╗ █████╗ ██╗  ██╗ █████╗ ███╗   ███╗███████╗ ██████╗
+██╔════╝██╔══██╗██║ ██╔╝██╔══██╗████╗ ████║██╔════╝██╔════╝
+███████╗███████║█████╔╝ ███████║██╔████╔██║███████╗██║  ███╗
+╚════██║██╔══██║██╔═██╗ ██╔══██║██║╚██╔╝██║╚════██║██║   ██║
+███████║██║  ██║██║  ██╗██║  ██║██║ ╚═╝ ██║███████║╚██████╔╝
+╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝ ╚═════╝
+</pre>
 </div>
 
->[!NOTE]
-> This is not an open source project, and I make this because I am interested on it.
+<p align="center">
+  <strong>Save Sakamichi and Yodel messages, sent letters, and Sakamichi blogs. Read them offline.</strong><br>
+  <br>
+  努力、感謝、笑顔、うちらは 上り坂46！！ | 幽ฅ´ω`ฅ
+</p>
 
->[!NOTE]
->For Yodel メッセージ.
-><br>Please Try [Yodmsg](https://github.com/limangox/yodmsg) .
+<p align="center">
+  <a href="https://github.com/limangox/sakamsg/releases">Download</a> ·
+  <strong>English</strong> ·
+  <a href="Readme_CN.md">简体中文</a> ·
+  <a href="#preview">Reader preview</a> ·
+  <a href="https://github.com/limangox/sakamsg/issues">Issues</a>
+</p>
 
-## Features
-- Retry the download when a download error is encountered.
-- Check for any missing files.
-- Save letters you sent to members.
-- ✅ 乃木坂46 メッセージ
-- ✅ 日向坂46 メッセージ
-- ✅ 櫻坂46 メッセージ
-- ✅ 齋藤飛鳥 メッセージ
-- ✅ 山下美月 メッセージ
-- ✅ 白石麻衣 メッセージ
-- ✅ 乃木坂46 BLOG
-- ✅ 日向坂46 BLOG
-- ✅ 櫻坂46 BLOG
-- [ ] 欅坂46 BLOG
-- ✅ Local blog viewer
-- [ ] Local message viewer
+## Quick start
 
-# Recommended terminal tool (os:win)
-> Use the recommended terminal tools to better support the color display of scripts
-- Windows Terminal
-  - [Mircosoft Store](https://apps.microsoft.com/detail/9n0dx20hk701)
-  - [github](https://github.com/microsoft/terminal)
-- Cmder : [Homepage](https://cmder.app/)
+Download the Windows x64 build from [Releases](https://github.com/limangox/sakamsg/releases), extract the archive, and open PowerShell in the folder containing `sakamsg.exe`. The packaged build does not require Python. If your executable has a different name, substitute it in the examples.
 
+**Already have a local archive?** Run `.\sakamsg.exe -reader` and open [the local reader](http://127.0.0.1:4646/). No token is needed. If the list is empty, select your existing `MSG` folder in Settings.
 
-> [!NOTE]
-> # About `refresh_token`
-> * You can use [Proxypin](https://github.com/wanghongenpin/proxypin) to get your ` refresh_token `.
+**First download?** Replace `YOUR_REFRESH_TOKEN` with your own refresh token for the selected app. These commands list subscriptions, save one member’s messages, then start the reader:
 
+```powershell
+.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -q
+.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑
+.\sakamsg.exe -reader
+```
 
-# How to use
-### Command for Save message
+Keep the terminal open while reading. Press `Ctrl+C` to stop the server. Never include your token in screenshots, logs, or issues.
 
->  user needs to get the `refresh token` by own.
-<details>
-  
-  - `-r` refresh token | The `-r` command defaults saving files from 乃木坂 message app.
-    
-    ```
-    sakamsg -r refresh_token 
-    ```
-  - `-hn` saving files from 日向坂 message app.
-    
-    ```
-    sakamsg -r refresh_token -hn
-    ```
-  - `-s` saving files from 櫻坂 message app.
-    
-    ```
-    sakamsg -r refresh_token -s
-    ```
-  - `-a` saving files from 齋藤飛鳥 message app.
-    
-    ```
-    sakamsg -r refresh_token -a
-    ```
+## Choose an app
 
-  - `-y` saving files from 山下美月 message app.
-    
-    ```
-    sakamsg -r refresh_token -y
-    ```
-  - `-mai` saving files from 白石麻衣 message app.
-    
-    ```
-    sakamsg -r refresh_token -mai
-    ```
-## Saving specify member's message
-  - `-m` member name in Japanese.
-    
-    > You can specify multiple members with'-m'
-    
-    ```
-    sakamsg -r refresh_token -m 遠藤さくら　-m 井上和 
-    ```
-    > When the `-hn` command is added, the specified hinatazaka member message file will be downloaded
-  
-    ```
-    sakamsg -r refresh_token -hn -m 小坂菜緒　-m 金村美玖 
-    ```
-    
-    > When the `-s` command is added, the specified sakurazaka member message file will be downloaded
-    ```
-    sakamsg -r refresh_token -s -m 守屋麗奈 -m 森田ひかる
-    ```
+Use one app flag per command. With no flag, sakamsg uses Nogizaka46. Use the Japanese spelling shown by the app, without spaces between family and given names.
 
-## Saving letters with `-l`
+| App | Flag | Messages | Blog |
+| :--- | :--- | :---: | :---: |
+| 乃木坂46 · Nogizaka46 | Default | ✓ | ✓ |
+| 日向坂46 · Hinatazaka46 | `-hn` | ✓ | ✓ |
+| 櫻坂46 · Sakurazaka46 | `-s` | ✓ | ✓ |
+| 齋藤飛鳥 · Asuka Saito | `-a` | ✓ | — |
+| 山下美月 · Mizuki Yamashita | `-y` | ✓ | — |
+| 白石麻衣 · Mai Shiraishi | `-mai` | ✓ | — |
+| Yodel | `-ydl` | ✓ | — |
 
-> - `sakamsg -r refresh_token -l` to save all letters
-> - `sakamsg -r refresh_token -m 遠藤さくら -l` to save letters sent to 遠藤さくら
-> - `sakamsg -r refresh_token -m 大野愛実 -hn -l` to save letters sent to 大野愛実
+## Messages, letters, and images
 
-## Download the Thumbnails、voice calling images、offical photos of all members.
-  - Use `-p` to download the Thumbnails、voice calling images、offical photos of all members.
-    
-    ```
-    sakamsg -r refresh_token -p
-    ```
-    > also can with `-hn / -s / -a / -y / -mai ` to save the thumbnails、voice calling images、offical photos from specify group/person.
-  
-    ```
-    sakamsg -r refresh_token -p -hn
-    ```
+| Task | PowerShell command |
+| --- | --- |
+| All subscribed members | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN"` |
+| Members in another app | `.\sakamsg.exe -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` |
+| Sent letters | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -l` |
+| Letters to one member | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -l` |
+| Profile and call images | `.\sakamsg.exe -s -r "YOUR_REFRESH_TOKEN" -p` |
+| Subscriptions | `.\sakamsg.exe -s -r "YOUR_REFRESH_TOKEN" -q` |
+| Yodel organization or channel | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -m "TARGET"` |
+| Yodel sent letters | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -l` |
+| Yodel images | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -p` |
+| Yodel subscriptions | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -q` |
 
-## Query the subscription members
-  - Use `-q` Query the subscription members (Contains current members that have been subscribed to)
-    ```
-    sakamsg -r refresh_token -q
-    ```
-    > with `-hn / -s / -a / -y / -mai ` command
-  
-    ```
-    sakamsg -r refresh_token -q -hn
-    ```
-</details>
+Omit `-m` to process all applicable subscriptions. Repeat it to select multiple members. For Yodel, replace `TARGET` with an organization name to process its accessible channels, or use a channel name to select just that channel. Use `-q` and `-p` separately, without `-m` or `-l`.
 
-## Command for Saving blog
-> Special `-m` for Nogizaka46 blog group name : `3期生` | `4期生` | `新4期生` | `5期生`
-> 
-> Special `-m` for Hinatazaka46 blog group name : `ポカ`
-> 
-> use `-blog` and `-m` to save nogizaka member blog
-<details>
+## Timeline start date
 
-  - add the member's Japanese name after `-m`
-    ```
-    sakamsg -blog -m 遠藤さくら -m 岩本蓮加 -m 3期生 -m 井上和
-    ```
-  - use `-blog` and `-hn` and `-m` to save hinatazaka member blog
-    ```
-    sakamsg -blog -m 加藤史帆 -m 小坂菜緒 -m 上村ひなの -hn
-    ```
-  - use `-blog` and `-s` and `-m` to save sakurazaka member blog
-    ```
-    sakamsg -blog -m 守屋麗奈 -m 石森璃花 -m 山下瞳月 -s
-    ```
-  - use `-sc` to skipping blog integrity checking
-    
-    > When this feature is activated, only new blog content will be saved, and no integrity check will be performed on blogs that have already been saved locally.
-    > And if you add a member who has never saved a blog before, adding the -sc command will not affect this member's blog-saving function; it will ignore the `-sc` command and fully save this member's blog.
-    ```
-    sakamsg -blog -sc -m 遠藤さくら
-    ```
-  #### Screenshot for html file
-  ![ayablog](/img/blog_aya.jpg)
-</details>
+`-t YYMMDD` starts at 00:00 UTC on the specified date. It does not filter historical messages, sent letters, or blogs. It does not remove existing files.
 
+```powershell
+.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -m 井上和 -t 260325
+.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -t 260325 -m 井上和 -t 260401
+```
 
-## Support me
-<div align="center">
-  <a href="https://www.buymeacoffee.com/limangox"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-9e3eb2?style=for-the-badge&logo=buy-me-a-coffee&logoColor=fff" alt="BuyMeACoffe"></a>
-  <a href="https://afdian.com/a/limangox"><img src="https://img.shields.io/badge/🐳爱发电-Support Me-9e3eb2?style=for-the-badge&logoColor=fff" alt="BuyMeACola"></a>
+The first example starts both timelines on March 25, 2026. The second starts 井上和 on April 1 instead. A date before the first `-m` sets the default for members without a separate date. Omit `-m` to apply the date to all subscriptions.
+
+## Local message reader
+
+```powershell
+.\sakamsg.exe -reader
+.\sakamsg.exe -reader -update-index
+```
+
+Use the first command to browse messages and sent letters, search text, jump to a date, or filter the gallery by pictures, videos, and voice messages. The reader displays Japan time (UTC+9). You can customize member avatars and set a nickname to replace `%%%` in messages. The interface supports Chinese, Japanese, and English.
+
+Use the second command after downloading more messages or copying older files into the matching member folder. Refresh the browser when indexing finishes. You do not need to delete the old index. Direct links, browser history, and reading-position restoration are experimental.
+
+## Blogs
+
+```powershell
+.\sakamsg.exe -blog -m 遠藤さくら
+.\sakamsg.exe -blog -hn -m ポカ
+.\sakamsg.exe -blog -s -m 森田ひかる
+.\sakamsg.exe -blog -sc -m 遠藤さくら
+```
+
+No token is required. Open the generated group or member HTML file, for example `BLOG/乃木坂46/乃木坂46.html`. Blogs use a separate viewer. For an existing archive, `-sc` skips checks on older posts. Omit it to check earlier content again. Special targets include `3期生`, `4期生`, `新4期生`, and `5期生` for Nogizaka46 and `ポカ` for Hinatazaka46, subject to site availability. Nogizaka46 site verification may prevent downloads. Keyakizaka46 blogs are not supported.
+
+## Archives and recovery
+
+```text
+MSG/
+├── 乃木坂46/田村真佑/
+│   ├── 140397_20251105-003422.txt
+│   ├── 140397_20251105-003422.jpg
+│   └── letters/
+├── 齋藤飛鳥/
+├── yodel/
+│   └── ORGANIZATION/CHANNEL/
+└── image/
+BLOG/
+└── 乃木坂46/遠藤さくら/
+```
+
+- Keep the original filenames. Message timestamps use UTC. The reader indexes text, JPG, MP4, and M4A files. PNG and JPEG files with a `.jpeg` extension are not indexed as message pictures.
+- Up to three messages or letters download concurrently for one member. Members are processed in sequence with a silent 0.5–2 second pause between them. Message and sent-letter downloads continue checking subsequent pages, even when a page is short or all of its files are already saved. A download finishes normally only when the corresponding record list is empty.
+- If interrupted, rerun the same command. Keep `task.json` in place until the remaining accessible items finish. Media downloads use temporary `.part` files and retry silently before reporting failure.
+- **401:** Check the app flag and refresh token. **429:** Wait before retrying. For command help, run `.\sakamsg.exe -h`.
+
+## Preview
+
+**Local message reader** — Click an image to enlarge.
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Nogizaka46</strong><br>
+      <a href="https://github.com/user-attachments/assets/59f1de8b-0c99-4d26-bc70-2d04b72ff189"><img src="https://github.com/user-attachments/assets/59f1de8b-0c99-4d26-bc70-2d04b72ff189" width="220" alt="Nogizaka46 home"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Sakurazaka46</strong><br>
+      <a href="https://github.com/user-attachments/assets/436c5010-6dcd-4149-9b5f-fab4daebcb51"><img src="https://github.com/user-attachments/assets/436c5010-6dcd-4149-9b5f-fab4daebcb51" width="220" alt="Sakurazaka46 home"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Hinatazaka46</strong><br>
+      <a href="https://github.com/user-attachments/assets/cbdccd6b-dfe4-47d9-acb7-d195894ca84d"><img src="https://github.com/user-attachments/assets/cbdccd6b-dfe4-47d9-acb7-d195894ca84d" width="220" alt="Hinatazaka46 home"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Yodel</strong><br>
+      <a href="https://github.com/user-attachments/assets/52754c8f-5844-4354-a3a5-60be0d883bfd"><img src="https://github.com/user-attachments/assets/52754c8f-5844-4354-a3a5-60be0d883bfd" width="220" alt="Yodel home"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Solo Apps</strong><br>
+      <a href="https://github.com/user-attachments/assets/a29b016e-2cf3-4dc0-ac4a-53b7bc3088f3"><img src="https://github.com/user-attachments/assets/a29b016e-2cf3-4dc0-ac4a-53b7bc3088f3" width="220" alt="Solo Apps home"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Timeline</strong><br>
+      <a href="https://github.com/user-attachments/assets/2bc441e8-045a-4346-9d64-cf6ad0bb74e1"><img src="https://github.com/user-attachments/assets/2bc441e8-045a-4346-9d64-cf6ad0bb74e1" width="220" alt="Message timeline"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Pictures</strong><br>
+      <a href="https://github.com/user-attachments/assets/e88648ba-4003-47c8-9a63-aa2f00004e3b"><img src="https://github.com/user-attachments/assets/e88648ba-4003-47c8-9a63-aa2f00004e3b" width="220" alt="Picture gallery"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Videos</strong><br>
+      <a href="https://github.com/user-attachments/assets/a7ccb4a9-7a4f-41d6-8218-acf14e6362b8"><img src="https://github.com/user-attachments/assets/a7ccb4a9-7a4f-41d6-8218-acf14e6362b8" width="220" alt="Video gallery"></a>
+    </td>
+    <td align="center" valign="top">
+      <strong>Voice Messages</strong><br>
+      <a href="https://github.com/user-attachments/assets/d9fa9c71-3c48-4724-aed7-4150f61d6fa9"><img src="https://github.com/user-attachments/assets/d9fa9c71-3c48-4724-aed7-4150f61d6fa9" width="220" alt="Voice message library"></a>
+    </td>
+  </tr>
+</table>
+
+**Blog viewer**
+
+![Local blog viewer](/img/blog_aya.jpg)
+
+## File names
+
+| Type | Format |
+| --- | --- |
+| Member | `msg_id_YYYYMMDD-HHMMSS.ext` |
+| Public group | `msg_id-group_id-member_id_YYYYMMDD-HHMMSS.ext` |
+
+For single-channel Yodel organizations, files may be stored directly in the organization folder.
+
+## Support
+
+sakamsg is distributed as a closed-source application. This repository provides documentation and releases.
+
+[Buy Me a Coffee](https://www.buymeacoffee.com/limangox) · [Afdian](https://afdian.com/a/limangox)
