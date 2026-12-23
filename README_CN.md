@@ -33,16 +33,37 @@
 
 ## 快速开始
 
-从 [Releases](https://github.com/limangox/sakamsg/releases) 下载 Windows x64 压缩包，解压后在 `sakamsg.exe` 所在目录打开 Windows 终端（Windows Terminal），也可使用命令提示符（CMD）。打包版无需安装 Python。若程序文件名不同，请将下方命令中的文件名替换为实际名称。
+从 [Releases](https://github.com/limangox/sakamsg/releases) 下载 Windows x64 压缩包，解压后在 `sakamsg.exe` 所在目录打开 Windows 终端（Windows Terminal）、命令提示符（CMD）或 PowerShell。打包版无需安装 Python。若程序文件名不同，请将下方命令中的文件名替换为实际名称。
 
-**已有本地消息？** 直接运行 `.\sakamsg.exe -reader`，打开 [本地消息阅读器](http://127.0.0.1:4646/)，无需令牌。列表为空时，在设置中选择原来的 `MSG` 根目录。
+### 终端命令格式
+
+Windows Terminal 可以运行 CMD 或 PowerShell，请根据当前使用的 Shell 选择命令格式。
+
+| 终端环境 | 启动及下载示例 | 启动阅读器 |
+| --- | --- | --- |
+| CMD（包括 Windows Terminal 中的 CMD） | `sakamsg -r "YOUR_REFRESH_TOKEN"` | `sakamsg -reader` |
+| PowerShell（包括 Windows Terminal 中的 PowerShell） | `./sakamsg -r "YOUR_REFRESH_TOKEN"` | `./sakamsg -reader` |
+
+CMD 中不要使用 `./sakamsg` 或 `./sakamsg.exe`，否则可能出现“'.' 不是内部或外部命令”的错误。本文后续命令默认采用 CMD 格式；若使用 PowerShell，将命令开头的 `sakamsg` 改为 `./sakamsg` 即可，所有参数保持一致。
+
+**已有本地消息？** 直接运行 `sakamsg -reader`，打开 [本地消息阅读器](http://127.0.0.1:4646/)，无需令牌。列表为空时，在设置中选择原来的 `MSG` 根目录。
 
 **第一次下载？** 把 `YOUR_REFRESH_TOKEN` 换成你自己在对应 App 的 refresh token。下面三条命令依次查询订阅、保存田村真佑的消息、启动阅读器：
 
+**CMD / Windows Terminal（CMD）**
+
 ```text
-.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -q
-.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑
-.\sakamsg.exe -reader
+sakamsg -r "YOUR_REFRESH_TOKEN" -q
+sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑
+sakamsg -reader
+```
+
+**PowerShell / Windows Terminal（PowerShell）**
+
+```text
+./sakamsg -r "YOUR_REFRESH_TOKEN" -q
+./sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑
+./sakamsg -reader
 ```
 
 阅读时保持终端运行，按 `Ctrl+C` 结束服务。分享截图、日志或提交问题前，请先隐藏令牌。
@@ -63,18 +84,18 @@
 
 ## 消息、信件与图片
 
-| 用途 | 终端命令 |
-| --- | --- |
-| 全部订阅成员 | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN"` |
-| 其他 App 的指定成员 | `.\sakamsg.exe -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` |
-| 已发送信件 | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -l` |
-| 发给指定成员的信件 | `.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -l` |
-| 头像、官方照及来电图片等资源 | `.\sakamsg.exe -s -r "YOUR_REFRESH_TOKEN" -p` |
-| 查询订阅 | `.\sakamsg.exe -s -r "YOUR_REFRESH_TOKEN" -q` |
-| Yodel 组织或入口 | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -m "TARGET"` |
-| Yodel 已发送信件 | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -l` |
-| Yodel 图片资源 | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -p` |
-| Yodel 订阅 | `.\sakamsg.exe -ydl -r "YOUR_REFRESH_TOKEN" -q` |
+| 用途 | CMD 命令 | PowerShell 命令 |
+| --- | --- | --- |
+| 全部订阅成员 | `sakamsg -r "YOUR_REFRESH_TOKEN"` | `./sakamsg -r "YOUR_REFRESH_TOKEN"` |
+| 其他 App 的指定成员 | `sakamsg -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` | `./sakamsg -hn -r "YOUR_REFRESH_TOKEN" -m 大野愛実` |
+| 已发送信件 | `sakamsg -r "YOUR_REFRESH_TOKEN" -l` | `./sakamsg -r "YOUR_REFRESH_TOKEN" -l` |
+| 发给指定成员的信件 | `sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -l` | `./sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -l` |
+| 头像、官方照及来电图片等资源 | `sakamsg -s -r "YOUR_REFRESH_TOKEN" -p` | `./sakamsg -s -r "YOUR_REFRESH_TOKEN" -p` |
+| 查询订阅 | `sakamsg -s -r "YOUR_REFRESH_TOKEN" -q` | `./sakamsg -s -r "YOUR_REFRESH_TOKEN" -q` |
+| Yodel 组织或入口 | `sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -m "TARGET"` | `./sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -m "TARGET"` |
+| Yodel 已发送信件 | `sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -l` | `./sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -l` |
+| Yodel 图片资源 | `sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -p` | `./sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -p` |
+| Yodel 订阅 | `sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -q` | `./sakamsg -ydl -r "YOUR_REFRESH_TOKEN" -q` |
 
 省略 `-m` 时处理全部适用订阅。指定多位成员时重复使用 `-m`。使用 Yodel 时，把 `TARGET` 换成组织名可处理组织下有权访问的入口；只下载一个入口时，填写入口名。`-q` 和 `-p` 分开执行，不与 `-m` 或 `-l` 组合。
 
@@ -83,8 +104,8 @@
 `-t YYMMDD` 从指定日期的 UTC 零点开始，仅影响时间线消息。历史消息、已发送信件和博客不受影响，也不会删除本地已有文件。
 
 ```text
-.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -m 井上和 -t 260325
-.\sakamsg.exe -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -t 260325 -m 井上和 -t 260401
+sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -m 井上和 -t 260325
+sakamsg -r "YOUR_REFRESH_TOKEN" -m 田村真佑 -t 260325 -m 井上和 -t 260401
 ```
 
 第一条命令让两位成员都从 2026 年 3 月 25 日开始；第二条让田村真佑从 3 月 25 日开始，井上和从 4 月 1 日开始。写在第一个 `-m` 之前的日期是未单独指定日期的成员的默认值。省略 `-m` 可让全部订阅共用日期。
@@ -92,8 +113,8 @@
 ## 本地消息阅读器
 
 ```text
-.\sakamsg.exe -reader
-.\sakamsg.exe -reader -update-index
+sakamsg -reader
+sakamsg -reader -update-index
 ```
 
 第一条命令启动阅读器。你可以搜索正文、按日期跳转、分类浏览图片、视频和语音，以及查看已发送信件。消息按日本时间（UTC+9）显示。成员头像可自定义。设置用户昵称后，成员消息里的 `%%%` 会显示为该昵称。界面支持中文、日文和英文。
@@ -103,10 +124,10 @@
 ## 坂道博客
 
 ```text
-.\sakamsg.exe -blog -m 遠藤さくら
-.\sakamsg.exe -blog -hn -m ポカ
-.\sakamsg.exe -blog -s -m 森田ひかる
-.\sakamsg.exe -blog -sc -m 遠藤さくら
+sakamsg -blog -m 遠藤さくら
+sakamsg -blog -hn -m ポカ
+sakamsg -blog -s -m 森田ひかる
+sakamsg -blog -sc -m 遠藤さくら
 ```
 
 无需令牌。下载后直接打开团体或成员的 HTML 文件，例如 `BLOG/乃木坂46/乃木坂46.html`。博客使用独立浏览页。
@@ -132,7 +153,7 @@ BLOG/
 - 请保留原文件名。消息文件名使用 UTC 时间。阅读器支持 TXT、JPG、MP4 和 M4A，消息与信件图片只索引 `.jpg`。
 - 每位成员最多同时下载 3 条消息或信件。成员依次处理，切换成员或入口时静默等待 0.5～2 秒。消息及已发送信件均会继续查询后续记录，即使一页未满或本页文件已经全部保存，也会继续检查，直至对应记录列表为空才正常结束。
 - 下载中断后，保留成员目录下的 `task.json`，重新执行原命令，程序会检查已有文件并补存仍可访问的内容。任务完成后自动清理任务记录。媒体先写入 `.part` 临时文件，保存失败会静默重试，最终失败才报错。
-- **401**：确认 App 与令牌匹配、令牌仍然有效。**429**：稍后重试。查看完整参数可运行 `.\sakamsg.exe -h`。
+- **401**：确认 App 与令牌匹配、令牌仍然有效。**429**：稍后重试。查看完整参数可运行 `sakamsg -h`。
 
 ## 阅读器预览
 
